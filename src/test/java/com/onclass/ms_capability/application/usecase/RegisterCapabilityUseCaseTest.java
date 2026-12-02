@@ -62,7 +62,7 @@ public class RegisterCapabilityUseCaseTest {
 
         StepVerifier.create(registerCapabilityUseCase.registerCapability(invalidCapability))
             .expectErrorMatches(ex -> ex instanceof BusinessException &&
-                ((BusinessException) ex).getCode().equals(ErrorCode.INVALID_TECHNOLOGY_COUNT.getCode()))
+                ((BusinessException) ex).getErrorCode().equals(ErrorCode.INVALID_TECHNOLOGY_COUNT))
             .verify();
 
         verify(capabilityRepository, never()).existsByName(anyString());
@@ -75,7 +75,7 @@ public class RegisterCapabilityUseCaseTest {
 
         StepVerifier.create(registerCapabilityUseCase.registerCapability(invalidCapability))
             .expectErrorMatches(ex -> ex instanceof BusinessException &&
-                ((BusinessException) ex).getCode().equals(ErrorCode.INVALID_TECHNOLOGY_COUNT.getCode()))
+                ((BusinessException) ex).getErrorCode().equals(ErrorCode.INVALID_TECHNOLOGY_COUNT))
             .verify();
 
         verify(capabilityRepository, never()).existsByName(anyString());
@@ -87,7 +87,7 @@ public class RegisterCapabilityUseCaseTest {
 
         StepVerifier.create(registerCapabilityUseCase.registerCapability(invalidCapability))
             .expectErrorMatches(ex -> ex instanceof BusinessException &&
-                ((BusinessException) ex).getCode().equals(ErrorCode.DUPLICATE_TECHNOLOGIES.getCode()))
+                ((BusinessException) ex).getErrorCode().equals(ErrorCode.DUPLICATE_TECHNOLOGIES))
             .verify();
 
         verify(capabilityRepository, never()).existsByName(anyString());
@@ -99,7 +99,7 @@ public class RegisterCapabilityUseCaseTest {
 
         StepVerifier.create(registerCapabilityUseCase.registerCapability(validCapability))
             .expectErrorMatches(ex -> ex instanceof BusinessException &&
-                ((BusinessException) ex).getCode().equals(ErrorCode.CAPABILITY_ALREADY_EXISTS.getCode()))
+                ((BusinessException) ex).getErrorCode().equals(ErrorCode.CAPABILITY_ALREADY_EXISTS))
             .verify();
 
         verify(capabilityRepository, never()).save(any());
@@ -118,7 +118,7 @@ public class RegisterCapabilityUseCaseTest {
 
         StepVerifier.create(registerCapabilityUseCase.registerCapability(validCapability))
             .expectErrorMatches(ex -> ex instanceof BusinessException &&
-                ((BusinessException) ex).getCode().equals(ErrorCode.TECHNOLOGY_SERVICE_UNAVAILABLE.getCode()))
+                ((BusinessException) ex).getErrorCode().equals(ErrorCode.TECHNOLOGY_SERVICE_UNAVAILABLE))
             .verify();
 
         verify(capabilityRepository).deleteById(10L);

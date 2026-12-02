@@ -19,7 +19,10 @@ public class RegisterCapabilityUseCase {
     private final CapabilityRepository capabilityRepository;
     private final TechnologyRepository technologyRepository;
 
-    public RegisterCapabilityUseCase(CapabilityRepository capabilityRepository, TechnologyRepository technologyRepository) {
+    public RegisterCapabilityUseCase(
+        CapabilityRepository capabilityRepository,
+        TechnologyRepository technologyRepository
+    ) {
         this.capabilityRepository = capabilityRepository;
         this.technologyRepository = technologyRepository;
     }

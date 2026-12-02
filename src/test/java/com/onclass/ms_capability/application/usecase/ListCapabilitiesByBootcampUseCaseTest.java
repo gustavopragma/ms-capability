@@ -107,7 +107,7 @@ public class ListCapabilitiesByBootcampUseCaseTest {
 
         StepVerifier.create(listCapabilitiesByBootcampUseCase.getCapabilitiesByBootcampId(bootcampId))
             .expectErrorMatches(ex -> ex instanceof BusinessException &&
-                ((BusinessException) ex).getCode().equals(ErrorCode.TECHNOLOGY_SERVICE_UNAVAILABLE.getCode()))
+                ((BusinessException) ex).getErrorCode().equals(ErrorCode.TECHNOLOGY_SERVICE_UNAVAILABLE))
             .verify();
     }
 }

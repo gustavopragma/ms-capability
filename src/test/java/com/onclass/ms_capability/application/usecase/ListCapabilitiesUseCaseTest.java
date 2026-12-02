@@ -116,12 +116,12 @@ public class ListCapabilitiesUseCaseTest {
     void exceptionWhenParamsAreIncorrect() {
         StepVerifier.create(listCapabilitiesUseCase.getCapabilities(-1, 10, "name", "ASC"))
             .expectErrorMatches(ex -> ex instanceof BusinessException &&
-                ((BusinessException) ex).getCode().equals(ErrorCode.INVALID_PAGINATION_PARAMS.getCode()))
+                ((BusinessException) ex).getErrorCode().equals(ErrorCode.INVALID_PAGINATION_PARAMS))
             .verify();
 
         StepVerifier.create(listCapabilitiesUseCase.getCapabilities(0, 0, "name", "ASC"))
             .expectErrorMatches(ex -> ex instanceof BusinessException &&
-                ((BusinessException) ex).getCode().equals(ErrorCode.INVALID_PAGINATION_PARAMS.getCode()))
+                ((BusinessException) ex).getErrorCode().equals(ErrorCode.INVALID_PAGINATION_PARAMS))
             .verify();
 
         verify(capabilityRepository, never()).findAll();
@@ -131,12 +131,12 @@ public class ListCapabilitiesUseCaseTest {
     void exceptionWhenSortAreIncorrect() {
         StepVerifier.create(listCapabilitiesUseCase.getCapabilities(0, 10, "message", "ASC"))
             .expectErrorMatches(ex -> ex instanceof BusinessException &&
-                ((BusinessException) ex).getCode().equals(ErrorCode.INVALID_SORT_PARAMS.getCode()))
+                ((BusinessException) ex).getErrorCode().equals(ErrorCode.INVALID_SORT_PARAMS))
             .verify();
 
         StepVerifier.create(listCapabilitiesUseCase.getCapabilities(0, 10, "name", "ascendant"))
             .expectErrorMatches(ex -> ex instanceof BusinessException &&
-                ((BusinessException) ex).getCode().equals(ErrorCode.INVALID_SORT_PARAMS.getCode()))
+                ((BusinessException) ex).getErrorCode().equals(ErrorCode.INVALID_SORT_PARAMS))
             .verify();
 
         verify(capabilityRepository, never()).findAll();
@@ -150,7 +150,7 @@ public class ListCapabilitiesUseCaseTest {
 
         StepVerifier.create(listCapabilitiesUseCase.getCapabilities(0, 10, "name", "ASC"))
             .expectErrorMatches(ex -> ex instanceof BusinessException &&
-                ((BusinessException) ex).getCode().equals(ErrorCode.TECHNOLOGY_SERVICE_UNAVAILABLE.getCode()))
+                ((BusinessException) ex).getErrorCode().equals(ErrorCode.TECHNOLOGY_SERVICE_UNAVAILABLE))
             .verify();
     }
 }
