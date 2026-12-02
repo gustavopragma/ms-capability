@@ -33,6 +33,5 @@ public class ListCapabilitiesByBootcampUseCase {
                 capability.setTechnologies(technologies);
                 return capability;
             });
-
     }
 }

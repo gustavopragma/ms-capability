@@ -73,7 +73,7 @@ public class AssociateBootcampCapabilitiesUseCaseTest {
             .expectErrorSatisfies(throwable -> {
                 assertThat(throwable).isInstanceOf(BusinessException.class);
                 BusinessException ex = (BusinessException) throwable;
-                assertThat(ex.getCode()).isEqualTo(ErrorCode.CAPABILITY_NOT_FOUND.getCode());
+                assertThat(ex.getErrorCode()).isEqualTo(ErrorCode.CAPABILITY_NOT_FOUND);
                 assertThat(ex.getMessage()).contains("99");
             })
             .verify();

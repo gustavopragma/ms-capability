@@ -42,11 +42,8 @@ public class GlobalErrorWebExceptionHandler extends AbstractErrorWebExceptionHan
         String message = ErrorCode.INTERNAL_SERVER_ERROR.getMessage();
 
         if (ex instanceof BusinessException businessException) {
-            status = HttpStatus.BAD_REQUEST;
-            if (ErrorCode.TECHNOLOGY_SERVICE_UNAVAILABLE.getCode().equals(businessException.getCode())) {
-                status = HttpStatus.SERVICE_UNAVAILABLE;
-            }
-            code = businessException.getCode();
+            status = HttpStatus.valueOf(businessException.getErrorCode().getStatusCode());
+            code = businessException.getErrorCode().getCode();
             message = businessException.getMessage();
         }
 

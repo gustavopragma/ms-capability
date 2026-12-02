@@ -99,7 +99,7 @@ public class DeleteCapabilitiesByBootcampUseCaseTest {
 
         StepVerifier.create(deleteCapabilitiesByBootcampUseCase.deleteByBootcampId(bootcampId))
             .expectErrorMatches(ex -> ex instanceof BusinessException &&
-                ((BusinessException) ex).getCode().equals(ErrorCode.ERROR_DELETE_TECHNOLOGIES.getCode()))
+                ((BusinessException) ex).getErrorCode().equals(ErrorCode.ERROR_DELETE_TECHNOLOGIES))
             .verify();
 
         deleteCapabilitiesProbe.assertWasNotSubscribed();
